@@ -91,9 +91,9 @@ def draw_hud_on_frame(
         "ACT I (0-10s): 6G FR3 (12.80 GHz) AI-RAN URBAN CORRIDOR & 400 MHz 8x4 DUAL-POL CELL",
         "ACT II (10-20s): REVERSE-MODE CUDA DIFFERENTIABLE RAY-TRACING (`dr.backward()`) ARRAY CALIBRATION",
         "ACT III (20-30s): FULL-WAVE HFSS 8-PORT MULTIPORT COUPLING & +/-45 DEG URBAN DEPOLARIZATION",
-        "ACT IV (30-40s): WIDEBAND 273-PRB (3,276-SC) 6-DETECTOR ABLATION & 64-QAM CONVERGENCE",
-        "ACT V (40-50s): LIVE PHYSICAL AUP-ZU3 (XCZU3EG) — 264 DSP48E2 (73.3%) & 128-BIT AXI-DMA",
-        "ACT VI (50-60s): REAL-TIME O-RAN (<125 us) SILICON VERDICT — CORTEX-A53 EL3 vs. 264-DSP FPGA",
+        "ACT IV (30-40s): WIDEBAND 273-PRB (3,276-SC) 20-SEED & 10-UNSEEN-DROP MIMO GENERALIZATION",
+        "ACT V (40-50s): LIVE PHYSICAL AUP-ZU3 (XCZU3EG) — 264 DSP48E2 (73.3%) & 100 DISTINCT DATASETS",
+        "ACT VI (50-60s): SAME-CHIP SILICON VERDICT — CACHED ARMv8 NEON SIMD vs. 264-DSP AXI-DMA",
     ]
 
     # Top sleek translucent header bar
@@ -130,12 +130,12 @@ def draw_hud_on_frame(
     )
     drw.text(
         (42, 996),
-        f"128-bit AXI-DMA & Parity  : 0 / {hil['total_iq_words_verified_on_silicon']:,} int16 Errors (100-Slot Burst) | CRC32={hil['slot_crc32_pl_stream_silicon']}",
+        f"100 Distinct Datasets DMA : 0 / {hil['distinct_100datasets_unique_iq_words_verified']:,} Unique int16 Errors | Dataset0 CRC32={hil['dataset0_crc32_pl_stream_silicon']}",
         font=f_mono, fill=(225, 245, 230, 255),
     )
     drw.text(
         (42, 1019),
-        f"Same-Chip O-RAN Latency   : Cortex-A53 (-O3)={hil['measured_cortex_a53_o3_slot_latency_us']:.1f} us vs FPGA AXI-DMA={hil['measured_e2e_axi_dma_slot_latency_us']:.2f} us ({hil['measured_same_chip_fpga_vs_cpu_speedup']:.1f}x, <125 us!)",
+        f"Per-Symbol Latency (400M) : A53 NEON SIMD={hil['cpu_cached_neon_simd_q13_symbol_latency_us']:.1f} us vs 264-DSP DMA={hil['measured_e2e_axi_dma_symbol_latency_us']:.2f} us ({hil['speedup_vs_cpu_cached_neon_simd']:.1f}x | {hil['sustained_realtime_14sym_bw_mhz_single_zu3eg']:.0f} MHz 14-Sym RT)",
         font=f_mono, fill=(130, 255, 170, 255),
     )
 
@@ -165,15 +165,15 @@ def draw_hud_on_frame(
         cx, cy = pts_xy[-1]
         drw.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=(255, 165, 50, 255))
     elif act_idx in (4, 5):
-        # Acts V & VI: Live Same-Chip Cortex-A53 vs 240-DSP AXI_DMA O-RAN 125 us Deadline Gauge
-        drw.text((bx0 + 16, by0 + 12), "O-RAN 120 kHz SLOT BUDGET (125 us)", font=f_sub, fill=(115, 255, 158, 255))
-        cpu_u  = float(hil["measured_cortex_a53_o3_slot_latency_us"])
-        fpga_u = float(hil["measured_e2e_axi_dma_slot_latency_us"])
-        core_u = float(hil["pl_datapath_stream_latency_us"])
-        max_u  = max(cpu_u, 160.0)
+        # Acts V & VI: Live Same-Chip Cached NEON SIMD vs 264-DSP AXI_DMA Per-OFDM-Symbol Latency
+        drw.text((bx0 + 16, by0 + 12), "3,276-SC OFDM SYMBOL LATENCY (400 MHz)", font=f_sub, fill=(115, 255, 158, 255))
+        neon_u = float(hil["cpu_cached_neon_simd_q13_symbol_latency_us"])
+        fpga_u = float(hil["measured_e2e_axi_dma_symbol_latency_us"])
+        core_u = float(hil["pl_datapath_stream_symbol_latency_us"])
+        max_u  = max(neon_u, 160.0)
         bars = [
-            (f"A53 EL3 (Uncached): {cpu_u:.0f} us (MISS)", cpu_u,  (225, 85, 85, 240)),
-            (f"264-DSP AXI-DMA   : {fpga_u:.2f} us (PASS)", fpga_u, (255, 155, 45, 255)),
+            (f"A53 NEON (Cached) : {neon_u:.1f} us", neon_u, (225, 85, 85, 240)),
+            (f"264-DSP AXI-DMA   : {fpga_u:.2f} us ({hil['speedup_vs_cpu_cached_neon_simd']:.1f}x)", fpga_u, (255, 155, 45, 255)),
             (f"PL Stream Core    : {core_u:.2f} us (II=1)", core_u, (55, 210, 255, 255)),
         ]
         for bi, (blbl, val, bcol) in enumerate(bars):
@@ -181,8 +181,6 @@ def draw_hud_on_frame(
             drw.text((bx0 + 18, yy), blbl, font=f_small, fill=(235, 242, 250, 255))
             bw = max(int((min(val, max_u) / max_u) * 350), 6)
             drw.rectangle([bx0 + 18, yy + 22, bx0 + 18 + bw, yy + 44], fill=bcol)
-        x_lim = bx0 + 18 + int((125.0 / max_u) * 350)
-        drw.line([(x_lim, by0 + 44), (x_lim, by1 - 16)], fill=(120, 255, 140, 255), width=2)
     else:
         # Acts I, III, IV: Live Equalized 64-QAM Constellation Scope (MF -> Neumann-3 -> FPGA Q2.13 DU-MIMO-4L)
         if act_idx == 3:

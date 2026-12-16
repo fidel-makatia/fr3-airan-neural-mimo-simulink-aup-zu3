@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date         : Wed Dec 16 01:00:28 2026
+| Date         : Wed Dec 16 03:01:35 2026
 | Host         : Makatia running 64-bit major release  (build 9200)
 | Command      : report_utilization -file C:/Users/fidel/.gemini/antigravity/scratch/fr3-airan-neural-mimo-simulink-aup-zu3/04_fpga_hil/export/utilization_post_impl.rpt
 | Design       : sys_wrapper

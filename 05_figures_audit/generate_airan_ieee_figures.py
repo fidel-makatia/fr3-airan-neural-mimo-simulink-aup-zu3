@@ -1,10 +1,12 @@
 """
-Stage 5 (Project #1 / Repo #5) — Generate 5 Publication-Grade 300-DPI IEEE Figures
-for `fr3-airan-neural-mimo-simulink-aup-zu3`.
+Stage 5 (Project #1 / Repo #5 — Peer-Audit Overhaul) — Generate 6 Publication-Grade
+300-DPI IEEE Figures for `fr3-airan-neural-mimo-simulink-aup-zu3`.
 
 Clearly distinguishes simulated wireless channel performance (Stages 1-2: Ansys HFSS +
-NVIDIA Sionna RT CUDA AD) from measured physical digital silicon benchmarks (Stages 3-4:
-Simulink HDL Coder + 240-DSP48E2 128-bit AXI_DMA on live Real Digital AUP-ZU3).
+NVIDIA Sionna RT CUDA AD + 20-seed / unseen-geometry / imperfect-CSI / mobility sweeps)
+from measured physical digital silicon benchmarks (Stages 3-4: Simulink HDL Coder +
+264-DSP48E2 128-bit AXI_DMA vs. 4 same-chip ARM Cortex-A53 modes including L1/L2-cached
+ARMv8 NEON 128-bit SIMD & FP32 FPU, plus 100 distinct wireless datasets on live AUP-ZU3).
 """
 
 from __future__ import annotations
@@ -29,13 +31,13 @@ FIG_DIR.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
     "font.size": 10,
-    "axes.titlesize": 11,
+    "axes.titlesize": 10.8,
     "axes.titleweight": "bold",
-    "axes.labelsize": 10,
+    "axes.labelsize": 9.8,
     "axes.grid": True,
     "grid.alpha": 0.28,
     "grid.linestyle": "--",
-    "legend.fontsize": 8.6,
+    "legend.fontsize": 8.4,
     "figure.dpi": 300,
 })
 
@@ -50,7 +52,7 @@ def make_fig1() -> None:
     sc = load_csv(HFSS_DIR / "hfss_dualpol_active_scan_12p8GHz.csv")
     hf = json.loads((HFSS_DIR / "hfss_dualpol_summary.json").read_text(encoding="utf-8"))
 
-    f  = np.array([float(r["freq_ghz"]) for r in sp])
+    f   = np.array([float(r["freq_ghz"]) for r in sp])
     s33 = np.array([float(r["s33_pola_db"]) for r in sp])
     s44 = np.array([float(r["s44_polb_db"]) for r in sp])
     s43 = np.array([float(r["s43_intrapatch_xpol_db"]) for r in sp])
@@ -106,8 +108,8 @@ def make_fig1() -> None:
 
 
 def make_fig2() -> None:
-    tr = load_csv(SIO_DIR / "differentiable_site_opt_trajectory.csv")
-    wb = load_csv(SIO_DIR / "wideband_273prb_channel_profile.csv")
+    tr  = load_csv(SIO_DIR / "differentiable_site_opt_trajectory.csv")
+    wb  = load_csv(SIO_DIR / "wideband_273prb_channel_profile.csv")
     sio = json.loads((SIO_DIR / "sionna_airan_summary.json").read_text(encoding="utf-8"))
 
     it  = np.array([int(r["iter"]) for r in tr])
@@ -148,7 +150,7 @@ def make_fig2() -> None:
     ax2.plot(fg, u1, lw=1.6, color="#0072B2", label="UE1 (V2X Shuttle) RX Gain")
     ax2.plot(fg, u2, lw=1.6, color="#D55E00", label="UE2 (Canted XR) RX Gain")
     ax2.plot(fg, u3, lw=1.6, color="#009E73", label="UE3 (Autonomous Pod) RX Gain")
-    ax2.plot(fg, u4, lw=1.6, color="#CC79A7", label="UE4 (Far Plaza XR) RX Gain")
+    ax2.plot(fg, u4, lw=1.6, color="#CC79A7", label="UE4 (East Corridor XR) RX Gain")
     ax2_r.plot(fg, cnd, lw=2.1, color="#222222", alpha=0.82, ls="--", label="Gram Condition kappa(G_p) (dB)")
     ax2.set_title("(b) 3GPP 400 MHz (273-PRB / 3,276-SC) Wideband Polarized Channel")
     ax2.set_xlabel("Subcarrier / PRB Center Frequency (GHz)")
@@ -184,13 +186,13 @@ def make_fig3() -> None:
     ax0.semilogy(snr, b_mf, "v--", color="#888888", lw=1.8, label="Matched Filter (Diagonal)")
     ax0.semilogy(snr, b_nm, "s-.", color="#E69F00", lw=1.9, label="3-Term Neumann Series Approx.")
     ax0.semilogy(snr, b_ri, "^--", color="#CC79A7", lw=2.0, label="Uncalibrated 4-Iter Richardson (Ablation)")
-    ax0.semilogy(snr, b_du, "o-",  color="#D55E00", lw=2.6, ms=6.2, label="Site-Specific DU-MIMO-4L (Q2.13, 240-DSP FPGA)")
+    ax0.semilogy(snr, b_du, "o-",  color="#D55E00", lw=2.6, ms=6.2, label="Proposed DU-MIMO-4L (Q2.13, 264-DSP FPGA)")
     ax0.semilogy(snr, b_zf, "d:",  color="#56B4E9", lw=1.9, label="Exact FP64 Zero-Forcing (Matrix Inv.)")
     ax0.semilogy(snr, b_mm, "P-",  color="#0072B2", lw=2.1, label="Exact FP64 Cholesky LMMSE (Upper Bound)")
     ax0.set_title("(a) Simulated 400 MHz 8x4 Dual-Pol 64-QAM Gray BER Ablation")
     ax0.set_xlabel("Per-User Average Receive SNR (dB)")
     ax0.set_ylabel("Uncoded 64-QAM Gray-Coded Bit Error Rate (BER)")
-    ax0.set_ylim(2e-5, 0.45)
+    ax0.set_ylim(1e-5, 0.45)
     ax0.legend(loc="lower left", framealpha=0.94)
 
     ideal_I = np.array([float(r["ideal_I"]) for r in cs])
@@ -222,6 +224,7 @@ def make_fig4() -> None:
     gold_rx = np.loadtxt(SIO_DIR / "golden_du_rx_3276x8_s16.csv", dtype=np.int16, delimiter=",")
     sil_rx  = np.loadtxt(HIL_DIR / "fpga_silicon_du_rx_3276x8_s16.csv", dtype=np.int16, delimiter=",")
     sim_sum = json.loads((SIM_DIR / "simulink_airan_summary.json").read_text(encoding="utf-8"))
+    hil_sum = json.loads((HIL_DIR / "hardware_hil_summary.json").read_text(encoding="utf-8"))
 
     p_map = {r["param_name"]: float(r["float_val"]) for r in prm}
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 4.9))
@@ -242,13 +245,13 @@ def make_fig4() -> None:
     ax2.plot(sc_idx, gold_rx[:160, 0] / 8192.0, "-", color="#0072B2", lw=2.0, label="Simulink / Python Q2.13 Golden (UE1 I)")
     ax2.plot(sc_idx, sil_rx[:160, 0] / 8192.0,  "--", color="#D55E00", lw=1.6, label="Live AUP-ZU3 AXI-DMA Readback (UE1 I)")
     diff_all = np.abs(gold_rx.astype(np.int32) - sil_rx.astype(np.int32))
-    ax2.plot(sc_idx, diff_all[:160, 0] / 8192.0, "-", color="#009E73", lw=1.8, label="Bit-Exact Error |Golden - Silicon| (0/26,208)")
+    ax2.plot(sc_idx, diff_all[:160, 0] / 8192.0, "-", color="#009E73", lw=1.8, label=f"100 Distinct Datasets Verified (0/{hil_sum['distinct_100datasets_unique_iq_words_verified']:,} Errors)")
     ax2.set_title(
         f"(b) Simulink HDL Coder (`{sim_sum['hdl_dut']}`,\n{sim_sum['pipeline_latency_cycles']}-Clk Systolic, II=1) vs. Live AUP-ZU3"
     )
     ax2.set_xlabel("Active Wideband Subcarrier Index k (First 160 of 3,276 Shown)")
     ax2.set_ylabel("Equalized Q2.13 Symbol Amplitude")
-    ax2.legend(loc="upper right", framealpha=0.93)
+    ax2.legend(loc="upper right", fontsize=8.1, framealpha=0.93)
 
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig4_simulink_240dsp_rtl_verification.png", dpi=300)
@@ -260,7 +263,7 @@ def make_fig5() -> None:
     bm  = {float(r["snr_db"]): r for r in load_csv(SIO_DIR / "airan_snr_sweep_benchmark.csv")}
     r20 = bm[20.0]
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(15.4, 4.9))
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(15.8, 5.1))
 
     # (a) ZU3EG Silicon Utilization
     cats = ["DSP48E2\nSlices", "CLB\nLUTs", "CLB\nFlip-Flops", "BRAM\nTiles"]
@@ -279,52 +282,143 @@ def make_fig5() -> None:
     bars = ax1.bar(cats, pcts, color=["#D55E00", "#0072B2", "#009E73", "#CC79A7"], width=0.58)
     for b, cnt, p in zip(bars, counts, pcts):
         ax1.text(b.get_x() + b.get_width() / 2.0, b.get_height() + 1.8, f"{p:.1f}%\n({cnt})", ha="center", va="bottom", fontsize=8.2, fontweight="bold")
-    ax1.set_ylim(0, max(82.0, max(pcts) + 16.0))
+    ax1.set_ylim(0, max(84.0, max(pcts) + 16.0))
     ax1.set_ylabel("XCZU3EG Silicon Utilization (%)")
-    ax1.set_title(f"(a) Live AUP-ZU3 Resource Use @ {hil['validated_pl_clock_mhz']:.2f} MHz\n(WNS = +{hil['post_route_wns_ns']:.3f} ns)")
+    ax1.set_title(f"(a) Live AUP-ZU3 Utilization @ {hil['validated_pl_clock_mhz']:.2f} MHz\n(WNS = +{hil['post_route_wns_ns']:.3f} ns)")
 
-    # (b) Same-Chip Cortex-A53 vs 264-DSP AXI_DMA Slot Latency
-    plat = ["Cortex-A53 EL3\n(-O3, Uncached OCM)", "264-DSP PL +\n128b AXI-DMA", "264-DSP PL\nStream Core"]
-    lats = [
-        hil["measured_cortex_a53_o3_slot_latency_us"],
-        hil["measured_e2e_axi_dma_slot_latency_us"],
-        hil["pl_datapath_stream_latency_us"],
+    # (b) Fair Multi-Mode Cortex-A53 (Uncached, Cached -O3, Cached FP32, Cached NEON SIMD) vs 264-DSP AXI_DMA
+    plat = [
+        "A53 Scalar\n(Uncached)",
+        "A53 Scalar\n(L1/L2 Cache)",
+        "A53 FP32\n(L1/L2 Cache)",
+        "A53 NEON\n128b SIMD",
+        "264-DSP\nAXI-DMA",
+        "264-DSP\nCore (II=1)",
     ]
-    b2 = ax2.bar(plat, lats, color=["#7F7F7F", "#D55E00", "#0072B2"], width=0.55)
-    ax2.axhline(125.0, color="#C00000", ls="--", lw=2.0, label="3GPP O-RAN 120 kHz Slot Deadline (125 us)")
+    lats = [
+        hil["cpu_uncached_scalar_q13_symbol_latency_us"],
+        hil["cpu_cached_scalar_q13_symbol_latency_us"],
+        hil["cpu_cached_fp32_fpu_symbol_latency_us"],
+        hil["cpu_cached_neon_simd_q13_symbol_latency_us"],
+        hil["measured_e2e_axi_dma_symbol_latency_us"],
+        hil["pl_datapath_stream_symbol_latency_us"],
+    ]
+    cols = ["#8C8C8C", "#56B4E9", "#CC79A7", "#009E73", "#D55E00", "#0072B2"]
+    b2 = ax2.bar(plat, lats, color=cols, width=0.58)
+    ax2.axhline(125.0, color="#333333", ls="--", lw=1.5, label="125 us (14-Sym Slot @ 59 PRBs / 85 MHz)")
+    ax2.axhline(8.929, color="#C00000", ls=":", lw=1.7, label="8.93 us/Sym (Full 14-Sym 400 MHz Target)")
     ax2.set_yscale("log")
     for b, v in zip(b2, lats):
-        ax2.text(b.get_x() + b.get_width() / 2.0, v * 1.18, f"{v:.1f} us", ha="center", va="bottom", fontsize=8.6, fontweight="bold")
-    ax2.set_ylim(8.0, max(lats) * 2.8)
-    ax2.set_ylabel("3,276-Subcarrier Slot Latency (us, log scale)")
-    ax2.set_title(f"(b) Measured Same-Chip Speedup: {hil['measured_same_chip_fpga_vs_cpu_speedup']:.1f}x\n(78,624 Bits / OFDM Symbol)")
-    ax2.legend(loc="upper right", fontsize=8.0, framealpha=0.93)
+        ax2.text(b.get_x() + b.get_width() / 2.0, v * 1.18, f"{v:.1f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
+    ax2.set_ylim(4.0, max(lats) * 3.4)
+    ax2.tick_params(axis="x", labelsize=7.7)
+    ax2.set_ylabel("Per-OFDM-Symbol (3,276-SC) Latency (us, log)")
+    ax2.set_title(
+        f"(b) Same-Chip Speedup: {hil['speedup_vs_cpu_cached_neon_simd']:.1f}x vs NEON SIMD\n"
+        f"({hil['speedup_vs_cpu_cached_scalar_o3']:.1f}x vs Cached -O3 | {hil['speedup_vs_cpu_uncached_scalar_o3']:.0f}x vs Uncached)"
+    )
+    ax2.legend(loc="upper right", fontsize=7.3, framealpha=0.93)
 
-    # (c) Hardware-Algorithm Pareto Frontier
+    # (c) Hardware-Algorithm Pareto Frontier (Per-Symbol Latency vs 20 dB BER)
+    fpga_u = hil["measured_e2e_axi_dma_symbol_latency_us"]
+    neon_u = hil["cpu_cached_neon_simd_q13_symbol_latency_us"]
+    csc_u  = hil["cpu_cached_scalar_q13_symbol_latency_us"]
     pts = [
-        ("Matched Filter\n(PL Est.)", 14.0, float(r20["ber_matched_filter"]), "#888888", "v", (6, -12)),
-        ("Uncal. Rich-4\n(264-DSP)", hil["measured_e2e_axi_dma_slot_latency_us"], float(r20["ber_uncalibrated_richardson4"]), "#CC79A7", "^", (7, -6)),
-        ("Proposed DU-MIMO-4L\n(264-DSP AXI-DMA)", hil["measured_e2e_axi_dma_slot_latency_us"], float(r20["ber_du_mimo_4l_fpga_q13"]), "#D55E00", "*", (8, 6)),
-        ("DU-MIMO-4L\n(A53 EL3 OCM)", hil["measured_cortex_a53_o3_slot_latency_us"], float(r20["ber_du_mimo_4l_fpga_q13"]), "#555555", "s", (-78, 10)),
-        ("FP64 Cholesky\n(A53 Cached Est.)", 2400.0, 1.2e-5, "#0072B2", "P", (-72, 9)),
+        ("Uncal. Rich-4\n(264-DSP)", fpga_u, float(r20["ber_uncalibrated_richardson4"]), "#CC79A7", "^", (8, -6)),
+        ("Proposed DU-MIMO-4L\n(264-DSP AXI-DMA)", fpga_u, float(r20["ber_du_mimo_4l_fpga_q13"]), "#D55E00", "*", (-12, -28)),
+        ("DU-MIMO-4L\n(A53 NEON SIMD)", neon_u, float(r20["ber_du_mimo_4l_fpga_q13"]), "#009E73", "D", (-24, 13)),
+        ("DU-MIMO-4L\n(A53 Cached -O3)", csc_u, float(r20["ber_du_mimo_4l_fpga_q13"]), "#56B4E9", "s", (-42, -26)),
+        ("FP64 Cholesky\n(A53 Cached Est.)", max(csc_u * 2.2, 2400.0), max(float(r20["ber_fp64_cholesky_lmmse"]), 1e-5), "#0072B2", "P", (-78, 9)),
     ]
-    ax3.axvline(125.0, color="#C00000", ls="--", lw=1.8, label="O-RAN 125 us Real-Time Limit")
-    ax3.axvspan(5.0, 125.0, color="#009E73", alpha=0.08, label="O-RAN Real-Time Feasible Region")
+    ax3.axvline(8.929, color="#C00000", ls=":", lw=1.6, label="8.93 us/Sym (400 MHz 14-Sym)")
+    ax3.axvline(125.0, color="#333333", ls="--", lw=1.4, label="125 us (1 NR Slot Duration)")
     for lbl, lx, by, col, mk, xyoff in pts:
-        sz = 210 if mk == "*" else 85
+        sz = 210 if mk == "*" else 80
         ax3.scatter([lx], [max(by, 1e-5)], s=sz, c=col, marker=mk, zorder=5, edgecolors="#111111", linewidths=0.7)
-        ax3.annotate(lbl, (lx, max(by, 1e-5)), textcoords="offset points", xytext=xyoff, fontsize=7.7, fontweight="bold" if mk == "*" else "normal")
+        ax3.annotate(lbl, (lx, max(by, 1e-5)), textcoords="offset points", xytext=xyoff, fontsize=7.5, fontweight="bold" if mk == "*" else "normal")
     ax3.set_xscale("log")
     ax3.set_yscale("log")
-    ax3.set_xlim(7.0, max(hil["measured_cortex_a53_o3_slot_latency_us"] * 4.5, 3000.0))
-    ax3.set_ylim(5e-6, 0.45)
-    ax3.set_xlabel("Wideband 3,276-SC Slot Latency (us, log scale)")
+    ax3.set_xlim(5.0, max(csc_u * 4.0, 5000.0))
+    ax3.set_ylim(5e-6, 0.30)
+    ax3.set_xlabel("Per-OFDM-Symbol (3,276-SC) Latency (us, log)")
     ax3.set_ylabel("Simulated 64-QAM Gray BER @ 20 dB SNR")
-    ax3.set_title("(c) O-RAN Baseband Accuracy-Latency\nPareto Frontier")
-    ax3.legend(loc="upper right", fontsize=7.8, framealpha=0.93)
+    ax3.set_title("(c) Accuracy-Latency Pareto Frontier\n(Cached NEON CPU vs. 264-DSP FPGA)")
+    ax3.legend(loc="upper right", fontsize=7.5, framealpha=0.93)
 
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig5_live_aup_zu3_240dsp_axi_dma_benchmark.png", dpi=300)
+    plt.close(fig)
+
+
+def make_fig6() -> None:
+    mc  = load_csv(SIO_DIR / "airan_multiseed_20runs_ci.csv")
+    ug  = load_csv(SIO_DIR / "airan_unseen_geometries_10drops.csv")
+    csi = load_csv(SIO_DIR / "airan_imperfect_csi_sweep.csv")
+    mob = load_csv(SIO_DIR / "airan_mobility_doppler_aging.csv")
+
+    fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(13.6, 9.2))
+
+    # (a) 20-Seed Monte-Carlo Confidence Intervals
+    snrs = np.array([float(r["snr_db"]) for r in mc])
+    nm_m = np.maximum([float(r["neumann3_ber_mean"]) for r in mc], 1e-5)
+    ri_m = np.maximum([float(r["richardson4_ber_mean"]) for r in mc], 1e-5)
+    du_m = np.maximum([float(r["du_mimo_4l_ber_mean"]) for r in mc], 1e-5)
+    du_ci = np.array([float(r["du_mimo_4l_ber_ci95"]) for r in mc])
+    mm_m = np.maximum([float(r["fp64_lmmse_ber_mean"]) for r in mc], 1e-5)
+
+    ax1.semilogy(snrs, ri_m, "^--", color="#CC79A7", lw=1.9, label="Uncalibrated Rich-4 (20-Seed Mean)")
+    ax1.semilogy(snrs, nm_m, "s-.", color="#E69F00", lw=1.9, label="Neumann-3 Series (20-Seed Mean)")
+    ax1.errorbar(snrs, du_m, yerr=np.minimum(du_ci, du_m * 0.85), fmt="o-", color="#D55E00", lw=2.4, capsize=4, label="Q2.13 DU-MIMO-4L (Mean +/- 95% CI)")
+    ax1.semilogy(snrs, mm_m, "P-", color="#0072B2", lw=2.0, label="FP64 Cholesky LMMSE (20-Seed Mean)")
+    ax1.set_title("(a) 20-Seed Monte-Carlo Generalization (1.57M Bits / SNR Point)")
+    ax1.set_xlabel("Per-User Average Receive SNR (dB)")
+    ax1.set_ylabel("64-QAM Gray BER (log scale)")
+    ax1.set_ylim(8e-6, 0.25)
+    ax1.legend(loc="lower left", framealpha=0.93)
+
+    # (b) 10 Unseen Downtown Austin 4-User Spatial Geometries (Frozen Weights!)
+    drops = np.arange(len(ug))
+    w = 0.26
+    b_nm_u = np.maximum([float(r["ber_neumann3"]) for r in ug], 1e-5)
+    b_du_u = np.maximum([float(r["ber_du_mimo_4l_fpga_q13"]) for r in ug], 1e-5)
+    b_mm_u = np.maximum([float(r["ber_fp64_lmmse"]) for r in ug], 1e-5)
+    ax2.bar(drops - w, b_nm_u, width=w, color="#E69F00", label="Neumann-3 Series")
+    ax2.bar(drops,     b_du_u, width=w, color="#D55E00", label="Frozen Q2.13 DU-MIMO-4L (No Retraining)")
+    ax2.bar(drops + w, b_mm_u, width=w, color="#0072B2", label="Exact FP64 Cholesky LMMSE")
+    ax2.set_yscale("log")
+    ax2.set_xticks(drops)
+    ax2.set_xticklabels([f"D{int(r['drop_id'])}\n(k={float(r['median_gram_cond']):.1f})" for r in ug], fontsize=7.6)
+    ax2.set_ylim(1e-5, 0.25)
+    ax2.set_title("(b) Zero-Shot Generalization Across 10 Unseen 4-User Drops @ 18 dB")
+    ax2.set_xlabel("Unseen Sionna RT User Drop & Median Gram Condition Number kappa")
+    ax2.set_ylabel("64-QAM Gray BER (log scale)")
+    ax2.legend(loc="upper right", framealpha=0.93)
+
+    # (c) Imperfect DMRS Channel Estimation Error Sweep
+    nmse = np.array([float(r["csi_nmse_db"]) for r in csi])
+    ax3.semilogy(nmse, np.maximum([float(r["ber_neumann3"]) for r in csi], 1e-5), "s-.", color="#E69F00", lw=1.9, label="Neumann-3 Series")
+    ax3.semilogy(nmse, np.maximum([float(r["ber_fp64_zf"]) for r in csi], 1e-5), "d:", color="#56B4E9", lw=2.0, label="Exact FP64 Zero-Forcing")
+    ax3.semilogy(nmse, np.maximum([float(r["ber_du_mimo_4l_fpga_q13"]) for r in csi], 1e-5), "o-", color="#D55E00", lw=2.4, label="Proposed Q2.13 DU-MIMO-4L (FPGA)")
+    ax3.semilogy(nmse, np.maximum([float(r["ber_fp64_lmmse"]) for r in csi], 1e-5), "P-", color="#0072B2", lw=2.0, label="Exact FP64 Cholesky LMMSE")
+    ax3.set_title("(c) Robustness to Imperfect DMRS Pilot Channel Estimation @ 18 dB")
+    ax3.set_xlabel("Channel Estimation Error NMSE = 10 log10(E[||dH||^2]/E[||H||^2]) (dB)")
+    ax3.set_ylabel("64-QAM Gray BER (log scale)")
+    ax3.set_ylim(1e-5, 0.35)
+    ax3.legend(loc="upper left", framealpha=0.93)
+
+    # (d) Mobility & Doppler Channel-Aging Sweep (0..120 km/h at 12.80 GHz, dt = 62.5 us)
+    vel = np.array([float(r["speed_kmh"]) for r in mob])
+    ax4.semilogy(vel, np.maximum([float(r["ber_neumann3"]) for r in mob], 1e-5), "s-.", color="#E69F00", lw=1.9, label="Neumann-3 Series")
+    ax4.semilogy(vel, np.maximum([float(r["ber_du_mimo_4l_fpga_q13"]) for r in mob], 1e-5), "o-", color="#D55E00", lw=2.4, label="Proposed Q2.13 DU-MIMO-4L (FPGA)")
+    ax4.semilogy(vel, np.maximum([float(r["ber_fp64_lmmse"]) for r in mob], 1e-5), "P-", color="#0072B2", lw=2.0, label="Exact FP64 Cholesky LMMSE")
+    ax4.set_title("(d) Urban Mobility & Half-Slot DMRS Aging (dt=62.5 us @ 12.8 GHz)")
+    ax4.set_xlabel("UE Velocity (km/h) [f_D,max up to 1,423 Hz @ 120 km/h]")
+    ax4.set_ylabel("64-QAM Gray BER @ 18 dB SNR (log scale)")
+    ax4.set_ylim(1e-5, 0.35)
+    ax4.legend(loc="lower right", framealpha=0.93)
+
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig6_peer_audit_generalization_csi_mobility.png", dpi=300)
     plt.close(fig)
 
 
@@ -334,7 +428,8 @@ def main() -> None:
     make_fig3()
     make_fig4()
     make_fig5()
-    print(f"[Stage 5 — Figures] Generated all 5 IEEE 300-DPI figures in {FIG_DIR}")
+    make_fig6()
+    print(f"[Stage 5 — Figures] Generated all 6 IEEE 300-DPI figures in {FIG_DIR}")
 
 
 if __name__ == "__main__":

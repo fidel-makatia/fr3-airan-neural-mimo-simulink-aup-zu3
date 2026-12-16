@@ -11,7 +11,7 @@
   "symbols_per_ofdm_symbol": 13104,
   "bits_per_ofdm_symbol": 78624,
   "differentiable_calibration_capacity_init_bpshz": 62.8533,
-  "differentiable_calibration_capacity_opt_bpshz": 64.5543,
+  "differentiable_calibration_capacity_opt_bpshz": 64.5542,
   "differentiable_calibration_gain_bpshz": 1.701,
   "optimal_bs_orientation_deg": [
     -106.78,
@@ -54,9 +54,9 @@
   },
   "snr_22db_benchmark": {
     "snr_db": 22.0,
-    "ber_matched_filter": 0.166781,
+    "ber_matched_filter": 0.166768,
     "ber_neumann3": 0.008471,
-    "ber_uncalibrated_richardson4": 0.049463,
+    "ber_uncalibrated_richardson4": 0.049451,
     "ber_du_mimo_4l_fpga_q13": 1.3e-05,
     "ber_fp64_zf": 0.0,
     "ber_fp64_cholesky_lmmse": 0.0,
@@ -66,6 +66,26 @@
     "evm_du_mimo_4l_fpga_q13_pct": 3.91,
     "evm_fp64_cholesky_lmmse_pct": 3.27
   },
+  "multiseed_18db_20runs": {
+    "snr_db": 18.0,
+    "n_seeds": 20,
+    "total_bits_evaluated": 1572480,
+    "neumann3_ber_mean": 0.012413,
+    "richardson4_ber_mean": 0.053044,
+    "du_mimo_4l_ber_mean": 0.00031,
+    "du_mimo_4l_ber_std": 9.2e-05,
+    "du_mimo_4l_ber_ci95": 4e-05,
+    "fp64_lmmse_ber_mean": 0.0001,
+    "du_mimo_4l_evm_mean_pct": 5.4,
+    "fp64_lmmse_evm_mean_pct": 5.17
+  },
+  "unseen_10drops_median_du_ber_18db": 0.009113,
+  "unseen_10drops_median_neum3_ber_18db": 0.051644,
+  "unseen_10drops_median_lmmse_ber_18db": 0.000293,
+  "imperfect_csi_minus20db_du_ber": 0.009361,
+  "mobility_60kmh_du_ber": 0.146088,
+  "distinct_hardware_datasets_exported": 100,
+  "primary_dataset0_golden_crc32": "0x4316AB8A",
   "scene_geometry": {
     "bs_pos": [
       -3.2,
@@ -100,5 +120,5 @@
       ]
     ]
   },
-  "elapsed_sec": 14.74
+  "elapsed_sec": 89.05
 }
