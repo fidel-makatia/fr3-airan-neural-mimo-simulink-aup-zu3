@@ -1,0 +1,84 @@
+{
+  "recommended_ieee_title": "A 10-Parameter Site-Adapted Deep-Unfolded MU-MIMO Detector With a Runtime-Reconfigurable Fixed-Point FPGA Architecture for 6G FR3 Systems",
+  "learned_parameter_footprint_bytes": 20,
+  "learned_scalar_count": 10,
+  "generic_iid_rayleigh_q13_params": [
+    3470,
+    14336,
+    5791,
+    3486,
+    8099,
+    4722,
+    8766,
+    8766,
+    9267,
+    8766
+  ],
+  "site_adapted_hfss_sionna_q13_params": [
+    6315,
+    10658,
+    8585,
+    2274,
+    10915,
+    1693,
+    9920,
+    8765,
+    8876,
+    8802
+  ],
+  "conventional_cg4_q13_dataset0_crc32": "0xB95CC5A2",
+  "exp1_18db_competing_detectors": {
+    "snr_db": 18.0,
+    "ber_neumann3": 0.010633,
+    "ber_cg4_q13_fpga": 0.000156,
+    "ber_cg4_fp64": 0.000108,
+    "ber_tpg_8param_tanh": 0.001065,
+    "ber_lamanet_8param_exp": 0.000674,
+    "ber_proposed_du_10param_q13": 0.000302,
+    "ber_fp64_cholesky_lmmse": 0.000105,
+    "evm_cg4_q13_pct": 5.31,
+    "evm_tpg_pct": 5.16,
+    "evm_lamanet_pct": 1.76,
+    "evm_proposed_du_pct": 5.38
+  },
+  "exp1_22db_competing_detectors": {
+    "snr_db": 22.0,
+    "ber_neumann3": 0.007895,
+    "ber_cg4_q13_fpga": 1.3e-05,
+    "ber_cg4_fp64": 0.0,
+    "ber_tpg_8param_tanh": 0.000321,
+    "ber_lamanet_8param_exp": 0.000293,
+    "ber_proposed_du_10param_q13": 1.3e-05,
+    "ber_fp64_cholesky_lmmse": 0.0,
+    "evm_cg4_q13_pct": 3.5,
+    "evm_tpg_pct": 3.9,
+    "evm_lamanet_pct": 1.19,
+    "evm_proposed_du_pct": 3.92
+  },
+  "exp2_3_18db_retrained_component_ablations": {
+    "snr_db": 18.0,
+    "ber_uncalibrated_0param_0B": 0.052115,
+    "ber_retrained_nosoftbox_6param_12B": 0.000509,
+    "ber_retrained_nomomentum_8param_16B": 0.001196,
+    "ber_proposed_full_10param_20B": 0.000302,
+    "evm_nosoftbox_pct": 5.97,
+    "evm_nomomentum_pct": 6.23,
+    "evm_proposed_full_pct": 5.38
+  },
+  "exp4_18db_generic_vs_sitespecific": {
+    "snr_db": 18.0,
+    "ber_generic_iid_4layer_264dsp": 0.060955,
+    "ber_site_adapted_2layer_72dsp": 0.041673,
+    "ber_site_adapted_3layer_160dsp": 0.005415,
+    "ber_site_adapted_4layer_264dsp": 0.000302
+  },
+  "exp4_22db_generic_vs_sitespecific": {
+    "snr_db": 22.0,
+    "ber_generic_iid_4layer_264dsp": 0.057177,
+    "ber_site_adapted_2layer_72dsp": 0.037851,
+    "ber_site_adapted_3layer_160dsp": 0.003393,
+    "ber_site_adapted_4layer_264dsp": 1.3e-05
+  },
+  "dsp_reduction_site3L_vs_generic4L_pct": 39.4,
+  "elapsed_sec": 156.23
+}

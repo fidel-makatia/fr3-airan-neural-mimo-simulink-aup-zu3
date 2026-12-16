@@ -422,6 +422,98 @@ def make_fig6() -> None:
     plt.close(fig)
 
 
+def make_fig7() -> None:
+    e1  = load_csv(SIO_DIR / "ieee_exp1_competing_detectors.csv")
+    e23 = load_csv(SIO_DIR / "ieee_exp2_3_component_ablations.csv")
+    e4  = load_csv(SIO_DIR / "ieee_exp4_generic_vs_sitespecific.csv")
+    cmp = json.loads((HIL_DIR / "same_fpga_cg4_vs_dumimo_summary.json").read_text(encoding="utf-8"))
+
+    fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(13.8, 9.4))
+
+    # (a) Experiment 1: Competing Learned & Conventional Iterative Detectors
+    s1 = np.array([float(r["snr_db"]) for r in e1])
+    ax1.semilogy(s1, np.maximum([float(r["ber_neumann3"]) for r in e1], 5e-6), "s-.", color="#E69F00", lw=1.8, label="3-Term Neumann Series")
+    ax1.semilogy(s1, np.maximum([float(r["ber_tpg_8param_tanh"]) for r in e1], 5e-6), "^--", color="#CC79A7", lw=2.0, label="TPG-Detector (8 Params + 224 tanh LUTs)")
+    ax1.semilogy(s1, np.maximum([float(r["ber_lamanet_8param_exp"]) for r in e1], 5e-6), "D-.", color="#009E73", lw=2.0, label="LAMANet / OAMP-4L (8 Params + exp/div)")
+    ax1.semilogy(s1, np.maximum([float(r["ber_cg4_q13_fpga"]) for r in e1], 5e-6), "v:", color="#56B4E9", lw=2.1, label="Conventional Q2.13 CG-4 (7 Dividers/SC)")
+    ax1.semilogy(s1, np.maximum([float(r["ber_proposed_du_10param_q13"]) for r in e1], 5e-6), "o-", color="#D55E00", lw=2.5, ms=6, label="Proposed 10-Param (20 B) Q2.13 DU-MIMO-4L")
+    ax1.semilogy(s1, np.maximum([float(r["ber_fp64_cholesky_lmmse"]) for r in e1], 5e-6), "P-", color="#0072B2", lw=1.9, label="Exact FP64 Cholesky LMMSE")
+    ax1.set_title("(a) Exp. 1: Competing Learned (LAMANet, TPG) & Iterative (CG-4) Detectors")
+    ax1.set_xlabel("Per-User Average Receive SNR (dB)")
+    ax1.set_ylabel("64-QAM Gray BER (log scale)")
+    ax1.set_ylim(4e-6, 0.12)
+    ax1.legend(loc="lower left", fontsize=7.9, framealpha=0.93)
+
+    # (b) Experiments 2 & 3: Retrained Component Ablations (Momentum & 1/8-Leaky Soft-Box)
+    s2 = np.array([float(r["snr_db"]) for r in e23])
+    ax2.semilogy(s2, np.maximum([float(r["ber_uncalibrated_0param_0B"]) for r in e23], 5e-6), "x--", color="#7F7F7F", lw=1.8, label="Uncalibrated Fixed-Step (0 Params, 0 B)")
+    ax2.semilogy(s2, np.maximum([float(r["ber_retrained_nomomentum_8param_16B"]) for r in e23], 5e-6), "^-.", color="#CC79A7", lw=2.1, label="Retrained w/o Momentum (8 Params, 16 B)")
+    ax2.semilogy(s2, np.maximum([float(r["ber_retrained_nosoftbox_6param_12B"]) for r in e23], 5e-6), "s--", color="#009E73", lw=2.1, label="Retrained w/o Soft-Box (6 Params, 12 B)")
+    ax2.semilogy(s2, np.maximum([float(r["ber_proposed_full_10param_20B"]) for r in e23], 5e-6), "o-", color="#D55E00", lw=2.5, ms=6, label="Full Proposed (Momentum + Soft-Box, 20 B)")
+    ax2.set_title("(b) Exp. 2 & 3: Retrained Momentum & Soft-Box Component Ablations")
+    ax2.set_xlabel("Per-User Average Receive SNR (dB)")
+    ax2.set_ylabel("64-QAM Gray BER (log scale)")
+    ax2.set_ylim(4e-6, 0.12)
+    ax2.legend(loc="lower left", fontsize=8.0, framealpha=0.93)
+
+    # (c) Experiment 4: Generic i.i.d. Rayleigh vs. HFSS+Sionna Site-Adapted Complexity Reduction
+    s4 = np.array([float(r["snr_db"]) for r in e4])
+    ax3.semilogy(s4, np.maximum([float(r["ber_generic_iid_4layer_264dsp"]) for r in e4], 5e-6), "s--", color="#7F7F7F", lw=2.1, label="Generic i.i.d. Rayleigh 4-Layer (264 DSPs, 20 B)")
+    ax3.semilogy(s4, np.maximum([float(r["ber_site_adapted_2layer_72dsp"]) for r in e4], 5e-6), "^-.", color="#E69F00", lw=2.0, label="HFSS+Sionna Site-Adapted 2-Layer (72 DSPs, 8 B)")
+    ax3.semilogy(s4, np.maximum([float(r["ber_site_adapted_3layer_160dsp"]) for r in e4], 5e-6), "D-", color="#009E73", lw=2.2, label="HFSS+Sionna Site-Adapted 3-Layer (160 DSPs, -39% DSPs)")
+    ax3.semilogy(s4, np.maximum([float(r["ber_site_adapted_4layer_264dsp"]) for r in e4], 5e-6), "o-", color="#D55E00", lw=2.5, ms=6, label="HFSS+Sionna Site-Adapted 4-Layer (264 DSPs, 20 B)")
+    ax3.set_title("(c) Exp. 4: Generic i.i.d. vs. EM+Site-Adapted Hardware Complexity")
+    ax3.set_xlabel("Per-User Average Receive SNR (dB)")
+    ax3.set_ylabel("64-QAM Gray BER (log scale)")
+    ax3.set_ylim(4e-6, 0.14)
+    ax3.legend(loc="lower left", fontsize=7.9, framealpha=0.93)
+
+    # (d) Experiment 5: Live Same-FPGA (XCZU3EG) Conventional CG-4 vs. Proposed 20-Byte DU-MIMO-4L
+    cg_s = cmp["measured_dual_core_conventional_cg4_silicon"]
+    du_s = cmp["measured_proposed_20byte_du_mimo_4l_silicon"]
+    g_s  = cmp["same_fpga_du_mimo_vs_cg4_gains"]
+
+    metrics = [
+        "Sustained\nThroughput\n(Mbps)",
+        "Area Eff.\n(Mbps /\nkLUT)",
+        "DSP Eff.\n(Mbps /\nDSP48E2)",
+        "Energy Eff.\n(Mbits /\nJoule)",
+    ]
+    cg_vals = [
+        cg_s["sustained_throughput_gbps"] * 1000.0,
+        cg_s["throughput_mbps_per_klut"],
+        cg_s["throughput_mbps_per_dsp"],
+        1000.0 / max(cg_s["estimated_dynamic_energy_nj_per_bit"], 1e-3),
+    ]
+    du_vals = [
+        du_s["sustained_throughput_gbps"] * 1000.0,
+        du_s["throughput_mbps_per_klut"],
+        du_s["throughput_mbps_per_dsp"],
+        1000.0 / max(du_s["estimated_dynamic_energy_nj_per_bit"], 1e-3),
+    ]
+    x_pos = np.arange(len(metrics))
+    bw = 0.34
+    b_cg = ax4.bar(x_pos - bw / 2, cg_vals, width=bw, color="#56B4E9", label=f"Dual-Core CG-4 ({cg_s['dsp48e2']} DSPs + 2 Dividers)")
+    b_du = ax4.bar(x_pos + bw / 2, du_vals, width=bw, color="#D55E00", label=f"Proposed 20-Byte DU-MIMO-4L ({du_s['dsp48e2']} DSPs, II=1)")
+    ax4.set_yscale("log")
+    for b in list(b_cg) + list(b_du):
+        yv = b.get_height()
+        ax4.text(b.get_x() + b.get_width() / 2, yv * 1.18, f"{yv:.1f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
+    ax4.set_xticks(x_pos)
+    ax4.set_xticklabels(metrics, fontsize=8.5)
+    ax4.set_ylim(0.03, max(du_vals) * 15.0)
+    ax4.set_ylabel("Measured XCZU3EG Silicon Metric (log scale)")
+    ax4.set_title(
+        f"(d) Exp. 5: Same-FPGA Silicon Efficiency ({g_s['throughput_speedup_x']:.1f}x Throughput,\n"
+        f"{g_s['area_efficiency_mbps_per_klut_gain_x']:.1f}x Mbps/kLUT, {g_s['energy_reduction_nj_per_bit_x']:.1f}x Lower nJ/bit)"
+    )
+    ax4.legend(loc="upper left", fontsize=7.9, framealpha=0.93)
+
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig7_ieee_publication_ablations_and_same_fpga_cg4.png", dpi=300)
+    plt.close(fig)
+
+
 def main() -> None:
     make_fig1()
     make_fig2()
@@ -429,7 +521,11 @@ def main() -> None:
     make_fig4()
     make_fig5()
     make_fig6()
-    print(f"[Stage 5 — Figures] Generated all 6 IEEE 300-DPI figures in {FIG_DIR}")
+    if (HIL_DIR / "same_fpga_cg4_vs_dumimo_summary.json").exists():
+        make_fig7()
+        print(f"[Stage 5 — Figures] Generated all 7 IEEE 300-DPI figures in {FIG_DIR}")
+    else:
+        print(f"[Stage 5 — Figures] Generated 6 IEEE 300-DPI figures in {FIG_DIR}")
 
 
 if __name__ == "__main__":

@@ -206,7 +206,33 @@ def main() -> None:
         f"Cached -O3={csc_u:.2f} us ({hil_sum['speedup_vs_cpu_cached_scalar_o3']}x), "
         f"Sustained 14-sym NR capacity = {hil_sum['sustained_realtime_14sym_prbs_single_zu3eg']} PRBs ({hil_sum['sustained_realtime_14sym_bw_mhz_single_zu3eg']} MHz)!"
     )
-    print("\n[Audit-Project5-AIRAN] ALL 5 INDEPENDENT PHD SCIENTIFIC & SILICON AUDITS PASSED (100%)!")
+
+    print("[Audit-Project5-AIRAN] 6/6 Auditing IEEE Publication Experiments 1-5 (LAMANet/TPG/CG-4, Retrained Ablations, EM/Site vs Generic & Same-FPGA CG-4 Silicon)...")
+    pub_sum = json.loads((SIO_DIR / "ieee_publication_ablations_summary.json").read_text(encoding="utf-8"))
+    cg4_sum = json.loads((HIL_DIR / "same_fpga_cg4_vs_dumimo_summary.json").read_text(encoding="utf-8"))
+    gold_cg4 = np.loadtxt(SIO_DIR / "golden_cg4_conventional_rx_3276x8_s16.csv", dtype=np.int16, delimiter=",")
+    cg4_crc = f"0x{zlib.crc32(np.ascontiguousarray(gold_cg4, dtype='<i2').tobytes()) & 0xFFFFFFFF:08X}"
+    assert cg4_crc == pub_sum["conventional_cg4_q13_dataset0_crc32"]
+    assert cg4_sum["measured_dual_core_conventional_cg4_silicon"]["silicon_crc32"] == cg4_crc
+    assert cg4_sum["measured_dual_core_conventional_cg4_silicon"]["jtag_bit_mismatches"] == 0
+    assert cg4_sum["measured_dual_core_conventional_cg4_silicon"]["csu_idcode"] == "0x14710093"
+    assert cg4_sum["same_fpga_du_mimo_vs_cg4_gains"]["throughput_speedup_x"] > 20.0
+    assert cg4_sum["same_fpga_du_mimo_vs_cg4_gains"]["energy_reduction_nj_per_bit_x"] > 10.0
+
+    e1_18  = pub_sum["exp1_18db_competing_detectors"]
+    e23_18 = pub_sum["exp2_3_18db_retrained_component_ablations"]
+    e4_18  = pub_sum["exp4_18db_generic_vs_sitespecific"]
+    assert e1_18["ber_proposed_du_10param_q13"] < e1_18["ber_tpg_8param_tanh"]
+    assert e1_18["ber_proposed_du_10param_q13"] < e1_18["ber_lamanet_8param_exp"]
+    assert e23_18["ber_proposed_full_10param_20B"] < e23_18["ber_retrained_nomomentum_8param_16B"]
+    assert e23_18["ber_proposed_full_10param_20B"] < e23_18["ber_retrained_nosoftbox_6param_12B"]
+    assert e4_18["ber_site_adapted_3layer_160dsp"] < e4_18["ber_generic_iid_4layer_264dsp"]
+    print(
+        f"  -> PASS: Same-FPGA Dual-Core CG-4 verified bit-exact on silicon (CRC={cg4_crc}, 0/26,208 mismatches) | "
+        f"20-Byte DU-MIMO-4L achieves {cg4_sum['same_fpga_du_mimo_vs_cg4_gains']['throughput_speedup_x']}x higher FPGA throughput & "
+        f"{cg4_sum['same_fpga_du_mimo_vs_cg4_gains']['energy_reduction_nj_per_bit_x']}x lower nJ/bit than CG-4!"
+    )
+    print("\n[Audit-Project5-AIRAN] ALL 6 INDEPENDENT PHD & IEEE PUBLICATION AUDITS PASSED (100%)!")
 
 
 if __name__ == "__main__":

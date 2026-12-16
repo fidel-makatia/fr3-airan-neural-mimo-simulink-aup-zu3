@@ -1,0 +1,391 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date              : Wed Dec 16 03:45:38 2026
+| Host              : Makatia running 64-bit major release  (build 9200)
+| Command           : report_timing_summary -file C:/Users/fidel/.gemini/antigravity/scratch/fr3-airan-neural-mimo-simulink-aup-zu3/04_fpga_hil/export/timing_cg4_post_impl.rpt
+| Design            : sys_wrapper
+| Device            : xczu3eg-sfvc784
+| Speed File        : -2  PRODUCTION 1.31 12-08-2025
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (4)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (4)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 4 ports with no output delay but user has a false path constraint (MEDIUM)
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.450        0.000                      0                58431        0.010        0.000                      0                58431        2.718        0.000                       0                 11412  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock     Waveform(ns)         Period(ns)      Frequency(MHz)
+-----     ------------         ----------      --------------
+clk_pl_0  {0.000 4.219}        8.437           118.526         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk_pl_0            0.450        0.000                      0                58431        0.010        0.000                      0                58431        2.718        0.000                       0                 11412  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_pl_0
+  To Clock:  clk_pl_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.450ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.010ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        2.718ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.450ns  (required time - arrival time)
+  Source:                 sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__0/DSP_M_DATA_INST/CLK
+                            (rising edge-triggered cell DSP_M_DATA clocked by clk_pl_0  {rise@0.000ns fall@4.219ns period=8.437ns})
+  Destination:            sys_i/cg4_top/inst/u_cg4_core_odd/div_dvd4__4/DSP_A_B_DATA_INST/B[9]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by clk_pl_0  {rise@0.000ns fall@4.219ns period=8.437ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.437ns  (clk_pl_0 rise@8.437ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        7.294ns  (logic 5.500ns (75.405%)  route 1.794ns (24.595%))
+  Logic Levels:           19  (CARRY8=3 DSP_ALU=7 DSP_OUTPUT=7 LUT2=1 LUT3=1)
+  Clock Path Skew:        -0.252ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.634ns = ( 10.071 - 8.437 ) 
+    Source Clock Delay      (SCD):    1.983ns
+    Clock Pessimism Removal (CPR):    0.097ns
+  Clock Uncertainty:      0.149ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.289ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      1.784ns (routing 0.591ns, distribution 1.193ns)
+  Clock Net Delay (Destination): 1.474ns (routing 0.533ns, distribution 0.941ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS8_X0Y0             PS8                          0.000     0.000 r  sys_i/psu/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.171     0.171    sys_i/psu/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y58        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.028     0.199 r  sys_i/psu/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y1 (CLOCK_ROOT)    net (fo=12546, routed)       1.784     1.983    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__0/CLK
+    DSP48E2_X4Y38        DSP_M_DATA                                   r  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__0/DSP_M_DATA_INST/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X4Y38        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_CLK_V_DATA[44])
+                                                      0.277     2.260 r  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__0/DSP_M_DATA_INST/V_DATA[44]
+                         net (fo=1, routed)           0.000     2.260    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__0/DSP_M_DATA.V_DATA<44>
+    DSP48E2_X4Y38        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[44]_ALU_OUT[47])
+                                                      0.571     2.831 f  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__0/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     2.831    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__0/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X4Y38        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     2.953 r  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__0/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014     2.967    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__1/PCIN[47]
+    DSP48E2_X4Y39        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     3.513 f  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__1/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     3.513    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__1/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X4Y39        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     3.635 r  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__1/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.038     3.673    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__21/PCIN[47]
+    DSP48E2_X4Y40        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     4.219 f  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__21/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     4.219    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__21/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X4Y40        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     4.341 r  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__21/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014     4.355    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__22/PCIN[47]
+    DSP48E2_X4Y41        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     4.901 f  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__22/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     4.901    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__22/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X4Y41        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.023 r  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__22/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.038     5.061    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__23/PCIN[47]
+    DSP48E2_X4Y42        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     5.607 f  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__23/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     5.607    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__23/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X4Y42        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     5.729 r  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__23/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.014     5.743    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__24/PCIN[47]
+    DSP48E2_X4Y43        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[47])
+                                                      0.546     6.289 f  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__24/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, routed)           0.000     6.289    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__24/DSP_ALU.ALU_OUT<47>
+    DSP48E2_X4Y43        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[47]_PCOUT[47])
+                                                      0.122     6.411 r  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__24/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, routed)           0.038     6.449    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__25/PCIN[47]
+    DSP48E2_X4Y44        DSP_ALU (Prop_DSP_ALU_DSP48E2_PCIN[47]_ALU_OUT[14])
+                                                      0.546     6.995 r  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__25/DSP_ALU_INST/ALU_OUT[14]
+                         net (fo=1, routed)           0.000     6.995    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__25/DSP_ALU.ALU_OUT<14>
+    DSP48E2_X4Y44        DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[14]_P[14])
+                                                      0.109     7.104 f  sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__25/DSP_OUTPUT_INST/P[14]
+                         net (fo=3, routed)           0.306     7.410    sys_i/cg4_top/inst/u_cg4_core_odd/p_1_out__25_n_91
+    SLICE_X40Y114        LUT2 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     7.535 r  sys_i/cg4_top/inst/u_cg4_core_odd/updx_vi_reg[2]_i_61__0/O
+                         net (fo=1, routed)           0.013     7.548    sys_i/cg4_top/inst/u_cg4_core_odd/updx_vi_reg[2]_i_61__0_n_0
+    SLICE_X40Y114        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     7.740 f  sys_i/cg4_top/inst/u_cg4_core_odd/updx_vi_reg[2]_i_29/CO[7]
+                         net (fo=1, routed)           0.026     7.766    sys_i/cg4_top/inst/u_cg4_core_odd/updx_vi_reg[2]_i_29_n_0
+    SLICE_X40Y115        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.781 f  sys_i/cg4_top/inst/u_cg4_core_odd/updx_vi_reg[2]_i_19/CO[7]
+                         net (fo=1, routed)           0.026     7.807    sys_i/cg4_top/inst/u_cg4_core_odd/updx_vi_reg[2]_i_19_n_0
+    SLICE_X40Y116        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     7.867 f  sys_i/cg4_top/inst/u_cg4_core_odd/updx_vi_reg[2]_i_17/CO[3]
+                         net (fo=16, routed)          0.564     8.430    sys_i/cg4_top/inst/u_cg4_core_odd/updx_vi_reg[2]_i_17_n_4
+    SLICE_X35Y117        LUT3 (Prop_F5LUT_SLICEL_I1_O)
+                                                      0.143     8.573 r  sys_i/cg4_top/inst/u_cg4_core_odd/updx_vi_reg[2]_i_7__0/O
+                         net (fo=2, routed)           0.704     9.277    sys_i/cg4_top/inst/u_cg4_core_odd/div_dvd4__4/B[9]
+    DSP48E2_X1Y59        DSP_A_B_DATA                                 r  sys_i/cg4_top/inst/u_cg4_core_odd/div_dvd4__4/DSP_A_B_DATA_INST/B[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      8.437     8.437 r  <hidden>
+    PS8_X0Y0             PS8                          0.000     8.437 r  sys_i/psu/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.135     8.572    sys_i/psu/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y58        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.025     8.597 r  sys_i/psu/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y1 (CLOCK_ROOT)    net (fo=12546, routed)       1.474    10.071    sys_i/cg4_top/inst/u_cg4_core_odd/div_dvd4__4/CLK
+    DSP48E2_X1Y59        DSP_A_B_DATA                                 r  sys_i/cg4_top/inst/u_cg4_core_odd/div_dvd4__4/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.097    10.168    <hidden>
+                         clock uncertainty           -0.149    10.019    <hidden>
+    DSP48E2_X1Y59        DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_B[9])
+                                                     -0.292     9.727    sys_i/cg4_top/inst/u_cg4_core_odd/div_dvd4__4/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          9.727    <hidden>
+                         arrival time                          -9.277    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.450    <hidden>
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.010ns  (arrival time - required time)
+  Source:                 sys_i/smc_dma/inst/m00_nodes/m00_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_reg.doutb_reg_reg[37]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@4.219ns period=8.437ns})
+  Destination:            sys_i/smc_dma/inst/m00_exit_pipeline/m00_exit/inst/w_reg/skid_buffer_reg[1043]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@4.219ns period=8.437ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.276ns  (logic 0.058ns (20.996%)  route 0.218ns (79.004%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.204ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.875ns
+    Source Clock Delay      (SCD):    1.574ns
+    Clock Pessimism Removal (CPR):    0.097ns
+  Clock Net Delay (Source):      1.414ns (routing 0.533ns, distribution 0.881ns)
+  Clock Net Delay (Destination): 1.676ns (routing 0.591ns, distribution 1.085ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS8_X0Y0             PS8                          0.000     0.000 r  sys_i/psu/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.135     0.135    sys_i/psu/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y58        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.025     0.160 r  sys_i/psu/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y1 (CLOCK_ROOT)    net (fo=12546, routed)       1.414     1.574    sys_i/smc_dma/inst/m00_nodes/m00_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/clka
+    SLICE_X1Y104         FDRE                                         r  sys_i/smc_dma/inst/m00_nodes/m00_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_reg.doutb_reg_reg[37]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y104         FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.058     1.632 r  sys_i/smc_dma/inst/m00_nodes/m00_w_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_reg.doutb_reg_reg[37]/Q
+                         net (fo=2, routed)           0.218     1.850    sys_i/smc_dma/inst/m00_exit_pipeline/m00_exit/inst/w_reg/D[19]
+    SLICE_X2Y120         FDRE                                         r  sys_i/smc_dma/inst/m00_exit_pipeline/m00_exit/inst/w_reg/skid_buffer_reg[1043]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  <hidden>
+    PS8_X0Y0             PS8                          0.000     0.000 r  sys_i/psu/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.171     0.171    sys_i/psu/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y58        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.028     0.199 r  sys_i/psu/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y1 (CLOCK_ROOT)    net (fo=12546, routed)       1.676     1.875    sys_i/smc_dma/inst/m00_exit_pipeline/m00_exit/inst/w_reg/aclk
+    SLICE_X2Y120         FDRE                                         r  sys_i/smc_dma/inst/m00_exit_pipeline/m00_exit/inst/w_reg/skid_buffer_reg[1043]/C
+                         clock pessimism             -0.097     1.778    <hidden>
+    SLICE_X2Y120         FDRE (Hold_FFF2_SLICEL_C_D)
+                                                      0.062     1.840    sys_i/smc_dma/inst/m00_exit_pipeline/m00_exit/inst/w_reg/skid_buffer_reg[1043]
+  -------------------------------------------------------------------
+                         required time                         -1.840    <hidden>
+                         arrival time                           1.850    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.010    <hidden>
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_pl_0
+Waveform(ns):       { 0.000 4.219 }
+Period(ns):         8.437
+Sources:            { sys_i/psu/inst/PS8_i/PLCLK[0] }
+
+Check Type        Corner  Lib Pin          Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     PS8/MAXIGP2ACLK  n/a            3.000         8.437       5.437      PS8_X0Y0  sys_i/psu/inst/PS8_i/MAXIGP2ACLK
+Low Pulse Width   Slow    PS8/MAXIGP2ACLK  n/a            1.500         4.219       2.719      PS8_X0Y0  sys_i/psu/inst/PS8_i/MAXIGP2ACLK
+High Pulse Width  Slow    PS8/MAXIGP2ACLK  n/a            1.500         4.219       2.719      PS8_X0Y0  sys_i/psu/inst/PS8_i/MAXIGP2ACLK
+
+
+
