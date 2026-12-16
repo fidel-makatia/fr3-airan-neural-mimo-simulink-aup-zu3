@@ -1,0 +1,16 @@
+{
+  "evaluation_domain": "SIMULINK_Q2_13_FIXED_POINT_240DSP_PIPELINE_AND_HDL_CODER_RTL",
+  "tool": "MATLAB R2025a + Simulink + Fixed-Point Designer + Simulink HDL Coder",
+  "simulink_model": "airan_du_mimo_200dsp.slx",
+  "hdl_dut": "AIRAN_DU_MIMO_4L_DUT.v",
+  "fixed_point_format": "Q2.13 signed 16-bit (1.0 = 8192)",
+  "unrolled_dynamic_16x16_multipliers": 240,
+  "pipeline_latency_cycles": 21,
+  "initiation_interval_cycles": 1,
+  "wideband_subcarriers_verified": 3276,
+  "mimo_64qam_symbols_verified": 13104,
+  "total_int16_iq_words_verified": 26208,
+  "bit_mismatches_vs_golden": 0,
+  "bit_match_pct": 100,
+  "sim_elapsed_sec": 2.75
+}

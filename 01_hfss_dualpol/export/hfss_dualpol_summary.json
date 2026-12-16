@@ -1,0 +1,28 @@
+{
+  "solver": "Ansys HFSS 2025 R2 (v252, Full-Wave 3D DrivenModal 8-Port Dual-Polarized Subarray FEM)",
+  "center_freq_ghz": 12.8,
+  "wideband_3gpp_span_ghz": [
+    12.6,
+    13.0
+  ],
+  "bandwidth_mhz": 400.0,
+  "substrate": "Rogers RO4350B (30 mil = 0.762 mm, er=3.66, tan_d=0.0037, 35 um copper)",
+  "physical_elements": 4,
+  "total_rf_ports": 8,
+  "polarization": "Orthogonal Dual-Linear / +/-45 deg Slant-Mountable (TM10 & TM01 Square Cavity)",
+  "element_pitch_mm": 12.88,
+  "element_pitch_lambda": 0.55,
+  "s33_pola_12p8ghz_db": -14.08,
+  "s44_polb_12p8ghz_db": -12.08,
+  "worst_inband_400mhz_return_loss_db": -9.94,
+  "s43_intrapatch_xpol_isolation_12p8ghz_db": -17.07,
+  "s53_eplane_mutual_coupling_12p8ghz_db": -17.71,
+  "s64_hplane_mutual_coupling_12p8ghz_db": -19.91,
+  "broadside_active_pola_db": -10.0,
+  "broadside_active_polb_db": -21.52,
+  "broadside_active_xpd_db": 16.95,
+  "scan_45deg_active_xpd_db": 13.85,
+  "passivity_max_sigma_across_12_to_13p6ghz": 0.87915,
+  "reciprocity_frobenius_err_12p8ghz": 0.0,
+  "elapsed_sec": 389.5
+}

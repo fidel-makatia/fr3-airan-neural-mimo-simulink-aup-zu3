@@ -1,0 +1,17 @@
+vlib work
+vlog  Psi1_Im.v
+vlog  Psi1_Re.v
+vlog  L1_InitProj_8DSP.v
+vlog  L2_CMV_64DSP.v
+vlog  Psi2_Im.v
+vlog  Psi2_Re.v
+vlog  L2_ResUpd_8DSP.v
+vlog  L3_CMV_64DSP.v
+vlog  PsiK_Im.v
+vlog  PsiK_Re.v
+vlog  L3_MomResUpd_16DSP.v
+vlog  L4_CMV_64DSP.v
+vlog  PsiK_Im_block.v
+vlog  PsiK_Re_block.v
+vlog  L4_MomOutUpd_16DSP.v
+vlog  AIRAN_DU_MIMO_4L_DUT.v

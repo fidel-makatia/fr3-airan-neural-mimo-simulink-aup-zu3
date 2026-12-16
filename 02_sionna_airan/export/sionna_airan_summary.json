@@ -1,0 +1,104 @@
+{
+  "evaluation_domain": "SIMULATED_3GPP_FR3_WIDEBAND_POLARIZED_RAY_TRACED_CHANNEL (CUDA AD + Ansys HFSS Multiport Coupling)",
+  "ray_tracer": "NVIDIA Sionna RT 2.2.1 (`cuda_ad_mono_polarized`, Reverse-Mode Dr.Jit CUDA AD)",
+  "carrier_ghz": 12.8,
+  "subcarrier_spacing_khz": 120.0,
+  "active_prbs": 273,
+  "active_subcarriers": 3276,
+  "occupied_bandwidth_mhz": 393.12,
+  "oran_slot_budget_us": 125.0,
+  "mimo_configuration": "8-Port Dual-Pol (+/-45 deg) BS x 4 Co-Channel Mobile Users (64-QAM Gray-Coded)",
+  "symbols_per_ofdm_symbol": 13104,
+  "bits_per_ofdm_symbol": 78624,
+  "differentiable_calibration_capacity_init_bpshz": 62.8533,
+  "differentiable_calibration_capacity_opt_bpshz": 64.5543,
+  "differentiable_calibration_gain_bpshz": 1.701,
+  "optimal_bs_orientation_deg": [
+    -106.78,
+    8.59,
+    -1.88
+  ],
+  "median_prb_gram_cond_num": 2.86,
+  "p95_prb_gram_cond_num": 4.91,
+  "learned_du_mimo_4l_q13": {
+    "alpha_s16": [
+      6315,
+      10658,
+      8585,
+      10915
+    ],
+    "beta_s16": [
+      2274,
+      1693
+    ],
+    "tau_s16": [
+      9920,
+      8765,
+      8876,
+      8802
+    ]
+  },
+  "snr_18db_benchmark": {
+    "snr_db": 18.0,
+    "ber_matched_filter": 0.167659,
+    "ber_neumann3": 0.010391,
+    "ber_uncalibrated_richardson4": 0.053152,
+    "ber_du_mimo_4l_fpga_q13": 0.000293,
+    "ber_fp64_zf": 2.5e-05,
+    "ber_fp64_cholesky_lmmse": 3.8e-05,
+    "evm_matched_filter_pct": 35.21,
+    "evm_neumann3_pct": 9.43,
+    "evm_uncalibrated_richardson4_pct": 16.74,
+    "evm_du_mimo_4l_fpga_q13_pct": 5.37,
+    "evm_fp64_cholesky_lmmse_pct": 5.17
+  },
+  "snr_22db_benchmark": {
+    "snr_db": 22.0,
+    "ber_matched_filter": 0.166781,
+    "ber_neumann3": 0.008471,
+    "ber_uncalibrated_richardson4": 0.049463,
+    "ber_du_mimo_4l_fpga_q13": 1.3e-05,
+    "ber_fp64_zf": 0.0,
+    "ber_fp64_cholesky_lmmse": 0.0,
+    "evm_matched_filter_pct": 35.07,
+    "evm_neumann3_pct": 8.59,
+    "evm_uncalibrated_richardson4_pct": 16.32,
+    "evm_du_mimo_4l_fpga_q13_pct": 3.91,
+    "evm_fp64_cholesky_lmmse_pct": 3.27
+  },
+  "scene_geometry": {
+    "bs_pos": [
+      -3.2,
+      75.5,
+      6.2
+    ],
+    "bs_orient_rad": [
+      -1.8636,
+      0.15,
+      -0.0328
+    ],
+    "ue_positions": [
+      [
+        -10.64,
+        65.89,
+        1.65
+      ],
+      [
+        -10.62,
+        58.9,
+        1.6
+      ],
+      [
+        -6.69,
+        56.32,
+        1.75
+      ],
+      [
+        -2.53,
+        63.06,
+        1.6
+      ]
+    ]
+  },
+  "elapsed_sec": 14.74
+}

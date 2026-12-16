@@ -1,0 +1,10 @@
+
+========================================================================
+ AUP-ZU3 (XCZU3EG) 240-DSP AI-RAN 400MHz 8x4 MU-MIMO AXI-DMA HIL
+ PL Signature = 0xA16A1280 | CSU_IDCODE = 0x14710093 | CNTFRQ = 33333000 Hz
+========================================================================
+[ZU3-AIRAN] Step 1 CPU 2-Slot Ticks = 5564223
+[ZU3-AIRAN] 1-Slot Words = 26208 | WordErr = 0 | HotSwapErr = 0 | 100-Slot StressErr = 0
+[ZU3-AIRAN] PL_ACT_CYCLES = 4390 | FPGA_100SLOT_TICKS = 136594 | CPU_2SLOT_TICKS = 5564223
+[ZU3-AIRAN] HW_STREAM_CRC32 = 0x4316AB8A | OCM_DMA_CRC32 = 0x4316AB8A | DMA_ERR = 0x00000000
+AUP_ZU3_AIRAN_HIL_ALL_DONE

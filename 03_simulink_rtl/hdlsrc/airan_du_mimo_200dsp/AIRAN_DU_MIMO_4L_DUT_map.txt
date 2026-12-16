@@ -1,0 +1,16 @@
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L1_InitProj_8DSP/Psi1_Im --> Psi1_Im
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L1_InitProj_8DSP/Psi1_Re --> Psi1_Re
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L1_InitProj_8DSP --> L1_InitProj_8DSP
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L2_CMV_64DSP --> L2_CMV_64DSP
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L2_ResUpd_8DSP/Psi2_Im --> Psi2_Im
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L2_ResUpd_8DSP/Psi2_Re --> Psi2_Re
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L2_ResUpd_8DSP --> L2_ResUpd_8DSP
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L3_CMV_64DSP --> L3_CMV_64DSP
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L3_MomResUpd_16DSP/PsiK_Im --> PsiK_Im
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L3_MomResUpd_16DSP/PsiK_Re --> PsiK_Re
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L3_MomResUpd_16DSP --> L3_MomResUpd_16DSP
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L4_CMV_64DSP --> L4_CMV_64DSP
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L4_MomOutUpd_16DSP/PsiK_Im --> PsiK_Im_block
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L4_MomOutUpd_16DSP/PsiK_Re --> PsiK_Re_block
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT/L4_MomOutUpd_16DSP --> L4_MomOutUpd_16DSP
+airan_du_mimo_200dsp/AIRAN_DU_MIMO_4L_DUT --> AIRAN_DU_MIMO_4L_DUT
