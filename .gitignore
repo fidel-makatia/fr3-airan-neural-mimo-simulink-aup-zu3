@@ -18,6 +18,8 @@ slprj/
 *.xsa
 *.dcp
 *.mp4
+!docs/video/*.mp4
+!docs/video/*.gif
 *.elf
 06_video/renders/
 06_video/composited/

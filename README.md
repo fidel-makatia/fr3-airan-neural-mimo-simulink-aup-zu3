@@ -5,6 +5,11 @@
 [![20-Byte Learned Core](https://img.shields.io/badge/Learned_Footprint-10_Scalars_(20_Bytes)-8A2BE2)](02_sionna_airan/run_ieee_publication_ablations.py)
 [![AMD Vivado 2026.1](https://img.shields.io/badge/Vivado_2026.1-264%2F360_DSP48E2_(73.33%25)-E01F27)](04_fpga_hil/build_zu3_airan_dma.tcl)
 [![Same-FPGA CG-4 Benchmarked](https://img.shields.io/badge/Same--FPGA_vs_CG--4-96.47x_Throughput_%7C_87.03x_Energy-00A86B)](04_fpga_hil/run_hil_cg4_baseline_zu3.py)
+[![60s 1080p Cycles OptiX Film](https://img.shields.io/badge/Blender_5.2_Cycles_OptiX-60s_1080p_Film_(MP4)-FF6F00)](docs/video/airan_12p8g_neural_mimo_aup_zu3_60s_1080p.mp4)
+
+![60-Second 3D Digital Twin Showcase — Ansys HFSS + NVIDIA Sionna RT CUDA AD + Live Real Digital AUP-ZU3 Silicon](docs/video/airan_60s_showcase.gif)
+
+> **Full 60-Second `1920×1080` Blender 5.2 Cycles OptiX Film:** Watch or download [`docs/video/airan_12p8g_neural_mimo_aup_zu3_60s_1080p.mp4`](docs/video/airan_12p8g_neural_mimo_aup_zu3_60s_1080p.mp4) (and full-bitrate `CRF-16` master on [GitHub Releases](https://github.com/fidel-makatia/fr3-airan-neural-mimo-simulink-aup-zu3/releases)).
 
 An **electromagnetics-to-silicon hardware–algorithm co-design** framework investigating a central 6G AI-RAN research question: **Can site-specific full-wave antenna and ray-traced propagation knowledge compress a learned wideband MU-MIMO equalizer down to just `10` trainable `16-bit` scalars (`20 bytes` total parameter storage) with zero hardware dividers and zero lookup tables—outperforming both generic i.i.d.-trained neural detectors and conventional fixed-point Conjugate-Gradient (`CG-4`) hardware on the exact same physical Zynq UltraScale+ FPGA?**
 
