@@ -120,3 +120,25 @@ One DMA transaction processes **`3,276` subcarriers $\times$ `4` users = `1` wid
 ```bash
 python tests/verify_project5_airan.py
 ```
+
+---
+
+<!-- NVIDIA_AERIAL_VALIDATION_START -->
+## Official NVIDIA Aerial Ecosystem Validation (`gpu3gppchan` · `aerial-lls` · `aerial-sls`)
+
+In addition to site-specific **NVIDIA Sionna RT** ray tracing and live **Real Digital `AUP-ZU3` (`XCZU3EG`)** FPGA silicon verification, this repository is validated end-to-end against NVIDIA's official **Aerial CUDA-Accelerated RAN** Python simulation suite on **`NVIDIA GeForce RTX 4070 Laptop GPU` (`PyTorch 2.16.0+cu135`)**:
+
+![Official NVIDIA Aerial Ecosystem Validation](docs/figures/nvidia_aerial_ecosystem_validation.png)
+
+| NVIDIA Aerial Library | Validation Scope (`12.80 GHz`, `30 km/h`) | Baseline Result | Proposed Hardware-Aware Result | Verified Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **[`gpu3gppchan` (`v0.1.7`)](https://github.com/NVIDIA/aerial-cuda-accelerated-ran)** | Standardized 3GPP TR 38.901 `CDL-C` (`100 ns`, $f_d = 355.8\text{ Hz}$, $\mu = 3$) @ `22 dB` SNR | `87.998` (`3-Term Neumann Series Equalizer`) | **`57.6585`** (`10-Param Q2.13 DU-MIMO-4L (20 Bytes)`) | `EVM_pct (lower better)` |
+| **[`aerial-lls` (`v0.1.0`)](https://docs.nvidia.com/aerial/lls/overview)** | Official `cuPHY` Link-Level `PUSCH` (`7018`) & `PDSCH` (`3001`) + `Q2.13` Fixed-Point Grid Audit on `cuda:0` | `PUSCH` `0 / 32` bit err | **`PDSCH` `0` detect err · `Q2.13` EVM = `0.0027%`** | `100% cuPHY Pass` |
+| **[`aerial-sls` (`v0.1.0`)](https://docs.nvidia.com/aerial/sls/index)** | Multi-Cell (`3` Cells, `24` UEs, `2×4` UPA) Scheduling + `dump_lls()` Bridge | `0.636 Gbps/cell` (`63.4 Mbps` med UE) | **`0.968 Gbps/cell` (`+52.2%`, `118.4 Mbps` med UE)** | `SLS→LLS Bridge (36 allocs)` |
+
+```powershell
+pip install aerial-lls aerial-sls gpu3gppchan --extra-index-url https://download.pytorch.org/whl/cu135
+python aerial_validation/run_nvidia_aerial_benchmark.py
+python tests/test_nvidia_aerial_validation.py
+```
+<!-- NVIDIA_AERIAL_VALIDATION_END -->

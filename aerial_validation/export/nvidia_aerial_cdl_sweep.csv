@@ -1,0 +1,6 @@
+snr_db,metric,baseline_value,proposed_fpga_value
+10.0,EVM_pct (lower better),83.9963,60.4728
+14.0,EVM_pct (lower better),86.4018,58.0098
+18.0,EVM_pct (lower better),87.3795,57.3741
+22.0,EVM_pct (lower better),87.998,57.6585
+26.0,EVM_pct (lower better),88.8414,56.776
